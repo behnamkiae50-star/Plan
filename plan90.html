@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامه ۹۰ روزه وکالت ۱۴۰۵</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#09090b;color:#e4e4e7;font-family:'Vazirmatn','Tahoma',sans-serif;min-height:100vh;padding-bottom:80px}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#18181b}
+::-webkit-scrollbar-thumb{background:#3f3f46;border-radius:4px}
+.header{background:#111113;border-bottom:1px solid #27272a;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.header-title{font-size:15px;font-weight:700;color:#fbbf24}
+.header-sub{font-size:11px;color:#71717a;margin-top:2px}
+.progress-wrap{display:flex;align-items:center;gap:8px}
+.progress-bar-outer{width:60px;height:6px;background:#27272a;border-radius:3px;overflow:hidden}
+.progress-bar-inner{height:100%;background:linear-gradient(90deg,#fbbf24,#f59e0b);border-radius:3px;transition:width .6s}
+.progress-pct{font-size:12px;color:#fbbf24;font-weight:600}
+.progress-count{font-size:12px;color:#a1a1aa}
+.tab-bar{position:fixed;bottom:0;left:0;right:0;background:#111113;border-top:1px solid #27272a;display:flex;z-index:100}
+.tab-btn{flex:1;padding:11px 4px 9px;background:transparent;border:none;border-top:2px solid transparent;cursor:pointer;color:#71717a;font-size:10px;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .2s}
+.tab-btn.active{color:#fbbf24;border-top-color:#fbbf24}
+.tab-btn:hover{background:#1c1c1f}
+.tab-icon{font-size:18px}
+.page{display:none;padding:18px 16px}
+.page.active{display:block}
+.card{background:#18181b;border:1px solid #27272a;border-radius:12px;padding:14px;margin-bottom:10px}
+.card-gold{background:linear-gradient(135deg,#1c1917,#292524);border:1px solid #44403c;border-radius:16px;padding:20px;margin-bottom:18px}
+.section-label{font-size:12px;color:#71717a;font-weight:600;margin-bottom:10px}
+.badge{font-size:10px;padding:2px 8px;border-radius:20px;background:#27272a;color:#a1a1aa}
+.badge-gold{background:#1c0a00;color:#fcd34d;border:1px solid #92400e}
+.badge-green{background:#14532d;color:#4ade80}
+.badge-blue{background:#1e3a5f;color:#93c5fd}
+.day-card{background:#18181b;border:1px solid #27272a;border-radius:12px;padding:14px;margin-bottom:8px;cursor:pointer;transition:all .2s}
+.day-card:hover{border-color:#52525b;transform:translateY(-1px)}
+.day-card.done{opacity:.65;border-color:#14532d}
+.day-card.rest{border-color:#3f3f46}
+.day-card.exam{border-color:#92400e}
+.day-num-box{width:36px;height:36px;border-radius:10px;background:#27272a;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#a1a1aa;flex-shrink:0}
+.day-num-box.done{background:#14532d;color:#4ade80}
+.day-num-box.exam{background:#92400e;color:#fcd34d}
+.subject-pill{font-size:10px;padding:2px 8px;border-radius:20px;background:#27272a;color:#a1a1aa;border:1px solid #3f3f46}
+.check-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.check-item{display:flex;align-items:center;gap:5px;cursor:pointer;padding:4px 10px;border-radius:6px;font-size:11px;background:#27272a;color:#71717a;border:1px solid #3f3f46;transition:all .15s;user-select:none}
+.check-item.checked{background:#14532d;color:#4ade80;border-color:#166534}
+.check-item:hover{opacity:.8}
+.tip-box{background:#18181b;border:1px solid #27272a;border-radius:12px;padding:14px;margin-bottom:10px}
+.tip-icon{font-size:22px;flex-shrink:0}
+.source-header{padding:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.source-body{border-top:1px solid #27272a;padding:12px 14px;display:none}
+.source-body.open{display:flex;flex-direction:column;gap:8px}
+.source-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.note-input{width:100%;background:#27272a;border:1px solid #3f3f46;border-radius:8px;padding:8px 12px;color:#e4e4e7;font-size:13px;font-family:inherit;direction:rtl}
+.note-input:focus{outline:none;border-color:#52525b}
+.btn{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;transition:all .2s}
+.btn-gold{background:#fbbf24;color:#1c1917}
+.btn-dark{background:#27272a;color:#a1a1aa}
+.btn-green{background:#14532d;color:#4ade80}
+.btn-outline{background:transparent;border:1px solid #3f3f46;color:#a1a1aa;padding:8px 14px}
+.btn-outline:hover{border-color:#71717a;color:#e4e4e7}
+.export-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.stat-box{flex:1;background:#292524;border-radius:10px;padding:10px 8px;text-align:center}
+.stat-val{font-size:20px;font-weight:700;color:#fbbf24}
+.stat-label{font-size:10px;color:#78716c}
+.review-grid{display:flex;justify-content:center;gap:8px;align-items:center;flex-wrap:wrap}
+.review-num{background:#27272a;color:#fbbf24;font-weight:700;padding:6px 12px;border-radius:8px;font-size:14px}
+.alert{background:#18181b;border:1px solid #92400e;border-radius:12px;padding:12px;margin-bottom:14px}
+.alert-title{font-size:12px;color:#fbbf24;font-weight:600;margin-bottom:4px}
+.alert-text{font-size:12px;color:#a1a1aa;line-height:1.7}
+.back-btn{background:none;border:none;color:#a1a1aa;font-size:13px;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px;margin-bottom:18px;padding:0}
+.back-btn:hover{color:#fbbf24}
+.import-area{background:#27272a;border:2px dashed #3f3f46;border-radius:10px;padding:16px;text-align:center;cursor:pointer;font-size:13px;color:#71717a;margin-bottom:10px}
+.import-area:hover{border-color:#71717a}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div class="header-title">برنامه ۹۰ روزه وکالت</div>
+    <div class="header-sub">۱۴۰۵ · حسن رحیمی</div>
+  </div>
+  <div class="progress-wrap">
+    <span class="progress-count" id="hdrCount">0/21</span>
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="hdrBar" style="width:0%"></div></div>
+    <span class="progress-pct" id="hdrPct">0%</span>
+  </div>
+</div>
+
+<!-- PAGES -->
+<div id="pg-dashboard" class="page active">
+  <div class="card-gold">
+    <div style="font-size:11px;color:#a8a29e;margin-bottom:6px;letter-spacing:1px">برنامه مطالعاتی</div>
+    <div style="font-size:24px;font-weight:900;color:#fbbf24;line-height:1.2;margin-bottom:4px">وکالت ۱۴۰۵</div>
+    <div style="font-size:13px;color:#a8a29e">کانون وکلا و مرکز وکلا · حسن رحیمی</div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <div class="stat-box"><div class="stat-val" id="statTotal">21</div><div class="stat-label">روز برنامه</div></div>
+      <div class="stat-box"><div class="stat-val" id="statDone">0</div><div class="stat-label">روز طی‌شده</div></div>
+      <div class="stat-box"><div class="stat-val" id="statPct">0%</div><div class="stat-label">پیشرفت</div></div>
+    </div>
+  </div>
+
+  <!-- Export/Import -->
+  <div class="section-label">⬇ خروجی و بارگذاری</div>
+  <div class="export-bar">
+    <button class="btn btn-outline" onclick="exportJSON()">📦 خروجی JSON</button>
+    <button class="btn btn-outline" onclick="exportTXT()">📄 خروجی TXT</button>
+    <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">📥 بارگذاری JSON</button>
+    <input type="file" id="importFile" accept=".json" onchange="importJSON(event)">
+  </div>
+
+  <div class="section-label">▶ روز بعدی شما</div>
+  <div id="nextDayCard"></div>
+
+  <div class="section-label" style="margin-top:16px">✦ ویژگی‌های برنامه</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
+    <div class="card" style="font-size:12px;color:#a1a1aa"><div style="width:8px;height:8px;background:#fbbf24;border-radius:2px;margin-bottom:8px"></div>چراغ راهنما برای داوطلبان</div>
+    <div class="card" style="font-size:12px;color:#a1a1aa"><div style="width:8px;height:8px;background:#fbbf24;border-radius:2px;margin-bottom:8px"></div>آغاز اصولی با منابع معتبر</div>
+    <div class="card" style="font-size:12px;color:#a1a1aa"><div style="width:8px;height:8px;background:#fbbf24;border-radius:2px;margin-bottom:8px"></div>پشتیبانی و پاسخ به سوالات</div>
+    <div class="card" style="font-size:12px;color:#a1a1aa"><div style="width:8px;height:8px;background:#fbbf24;border-radius:2px;margin-bottom:8px"></div>آزمون‌های آزمایشی</div>
+  </div>
+  <div class="card" style="font-size:12px;color:#71717a;text-align:center">پشتیبانی: <span style="color:#fbbf24;font-weight:600;direction:ltr;display:inline-block">09058339974</span></div>
+</div>
+
+<div id="pg-schedule" class="page">
+  <div id="scheduleList"></div>
+</div>
+
+<div id="pg-daydetail" class="page">
+  <button class="back-btn" onclick="showSchedule()">→ بازگشت به برنامه</button>
+  <div id="dayDetailContent"></div>
+</div>
+
+<div id="pg-sources" class="page">
+  <div class="alert"><div class="alert-title">⚠ نکته مهم</div><div class="alert-text">منبع را با مشاور خود انتخاب کنید. تعدد منبع و تغییر پی‌درپی جز ضرر چیزی ندارد.</div></div>
+  <div id="sourcesList"></div>
+</div>
+
+<div id="pg-tips" class="page">
+  <div style="background:linear-gradient(135deg,#1c1a00,#18181b);border:1px solid #92400e;border-radius:12px;padding:16px;margin-bottom:14px;text-align:center">
+    <div style="font-size:12px;color:#fbbf24;font-weight:700;margin-bottom:10px">قانون مرور</div>
+    <div class="review-grid">
+      <span class="review-num">۱۲</span><span style="color:#3f3f46">←</span>
+      <span class="review-num">۲۴</span><span style="color:#3f3f46">←</span>
+      <span class="review-num">۱۶۸</span><span style="color:#3f3f46">←</span>
+      <span class="review-num">۷۲۰</span>
+    </div>
+    <div style="font-size:11px;color:#78716c;margin-top:8px">ساعت · ساعت · ساعت · ساعت</div>
+  </div>
+  <div id="tipsList"></div>
+  <div class="card" style="margin-top:8px">
+    <div style="font-size:13px;font-weight:700;color:#e4e4e7;margin-bottom:10px">⏰ راهنمای زمان مطالعه</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #27272a">
+      <span style="font-size:12px;color:#a1a1aa">بیشتر از ۱ سال</span>
+      <span style="font-size:12px;color:#fbbf24;font-weight:600;background:#27272a;padding:3px 10px;border-radius:6px">۱-۲ ساعت روزانه</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #27272a">
+      <span style="font-size:12px;color:#a1a1aa">بیشتر از ۶ ماه</span>
+      <span style="font-size:12px;color:#fbbf24;font-weight:600;background:#27272a;padding:3px 10px;border-radius:6px">۳ ساعت روزانه</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0">
+      <span style="font-size:12px;color:#a1a1aa">کمتر از ۶ ماه</span>
+      <span style="font-size:12px;color:#fbbf24;font-weight:600;background:#27272a;padding:3px 10px;border-radius:6px">۳-۴ ساعت روزانه</span>
+    </div>
+  </div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <button class="tab-btn active" id="tb-dashboard" onclick="switchTab('dashboard')"><span class="tab-icon">◉</span><span>داشبورد</span></button>
+  <button class="tab-btn" id="tb-schedule" onclick="switchTab('schedule')"><span class="tab-icon">📅</span><span>برنامه</span></button>
+  <button class="tab-btn" id="tb-sources" onclick="switchTab('sources')"><span class="tab-icon">📚</span><span>منابع</span></button>
+  <button class="tab-btn" id="tb-tips" onclick="switchTab('tips')"><span class="tab-icon">💡</span><span>راهنما</span></button>
+</div>
+
+<script>
+// ===== DATA =====
+const studyData = {
+  tips: [
+    {icon:"⏱",title:"زمان مطالعه",text:"کیفیت مهم‌تر از کمیت است. کمتر از ۶ ماه: روزی ۳-۴ ساعت، بیشتر از ۶ ماه: روزی ۳ ساعت، بیشتر از یک سال: روزی ۱-۲ ساعت."},
+    {icon:"📚",title:"تعداد دروس",text:"روزانه ۲-۳ درس. دروس ماهوی (مدنی) را ابتدا و دروس شکلی (اساسی) را در ادامه بخوانید."},
+    {icon:"✏️",title:"تست‌زنی",text:"بعد از هر مبحث تست بزنید. نکات تست‌های اشتباه را کنار ماده مربوطه یادداشت کنید. شماره تست‌های مهم را هایلایت کنید."},
+    {icon:"🔁",title:"مرور",text:"قانون مرور: ۱۲ - ۲۴ - ۱۶۸ - ۷۲۰ ساعت. همان شب در ۱۰ دقیقه مرور ذهنی انجام دهید."},
+    {icon:"📝",title:"حاشیه‌نویسی",text:"به‌جای خلاصه‌نویسی، نکات کوتاه کنار متن مواد بنویسید. کل کتاب را هایلایت نکنید؛ فقط کلمات کلیدی."},
+    {icon:"🎯",title:"جبران عقب‌افتادگی",text:"اگر یک روز عقب ماندید، فردا آن را جبران کنید. استمرار راز موفقیت است."}
+  ],
+  sources: {
+    "حقوق مدنی":[{n:"آموزش جامع دوجلدی دکتر توکلی",r:true},{n:"شرح جامع قانون مدنی دکتر بیات",r:false},{n:"شرح روان دوجلدی دکتر شکری",r:false},{n:"تست دکتر قربانی",r:true},{n:"تست دوجلدی دکتر شهبازی",r:false}],
+    "آیین دادرسی مدنی":[{n:"شرح روان دکتر شکری",r:true},{n:"دوجلدی سریع‌خوان سیدجعفری (مرور)",r:true},{n:"تست دکتر عمروانی",r:true}],
+    "حقوق تجارت":[{n:"درسنامه جامع دکتر معتمدی",r:true},{n:"تست دکتر قربانی",r:true}],
+    "حقوق جزا":[{n:"شرح آزمونی احمد غفوری",r:true},{n:"تست احمد غفوری",r:true}],
+    "آیین دادرسی کیفری":[{n:"شرح آزمونی احمد غفوری",r:true},{n:"تست احمد غفوری",r:true}],
+    "حقوق ثبت":[{n:"جزوه دکتر زبردست + تدریس رایگان کانال",r:true},{n:"تست بهزاد کریمی + سنوات اخیر",r:false}],
+    "اصول فقه":[{n:"دکتر شعبانپور",r:true},{n:"اصول فقه دکتر سمیع‌پور",r:true},{n:"تست سمیرا محمدی",r:true}],
+    "متون فقه":[{n:"تحریر الوسیله دکتر شعبانپور (کانون)",r:true},{n:"تحریرالوسیله احمد غفوری",r:true},{n:"تحریر الروضه سریع‌خوان دکتر شعبانپور (مرکز)",r:true}],
+    "حقوق اساسی":[{n:"جزوه جامع + تدریس کانال رحیمی",r:true},{n:"حقوق اساسی دکتر خدیمی",r:false}],
+    "آرای وحدت رویه":[{n:"جزوه احمد غفوری (۱۰۰ رای آخر)",r:true},{n:"جزوه خلاصه آرای وحدت رویه + تست رحیمی",r:false}]
+  },
+  days: [
+    {day:1,subjects:[{name:"جزا",mission:"بخش اول – مواد عمومی – فصل اول تعاریف و فصل دوم اجرای قوانین جزایی در مکان مواد ۱ تا ۹",time:"~۲ ساعت"},{name:"آدک",mission:"مطالعه بخش سوم - دادگاه‌های کیفری، رسیدگی و صدور رای / فصل اول - تشکیلات و صلاحیت دادگاه‌های کیفری مواد ۲۹۴ تا ۳۱۷",time:"~۳-۴ ساعت"},{name:"اساسی",mission:"حاکمیت و قوای سه‌گانه – ۵۶ تا ۶۱ - مقام رهبری ۱۰۷ تا ۱۱۱",time:"~۳۰ دقیقه"}],tips:"اساسی: اولویت متن اصل‌ها و تست‌زنی. ۸۰٪ تست‌ها دقیقاً نکات آزمون‌های ادوار گذشته‌اند. جزا: ابتدا یادگیری کلیات. آدک: از سخت‌ترین مباحث، صلاحیت است.",related:"مواد ۵۷۱ تا ۵۹۶ برای درس آدک"},
+    {day:2,subjects:[{name:"مدنی",mission:"مطالعه مبحث وقف – مواد ۵۵ تا ۹۱ – تست‌زنی",time:"~۳ ساعت"},{name:"متون فقه (تحریر الروضه)",mission:"باب نکاح (پارت اول) فقط مطالعه ترجمه فارسی",time:"~۱ ساعت"},{name:"متون فقه (تحریر الوسیله)",mission:"باب وکالت (پارت اول) فقط مطالعه ترجمه فارسی",time:"~۱ ساعت"},{name:"جزا",mission:"ماده‌خوانی ۱ تا ۹ – حفظ مصادیق م ۵ و تست‌زنی",time:"~۱ ساعت"}],tips:"متون فقه: ابتدا مسلط شوید به ترجمه فارسی، سپس تطبیق. مدنی: ماده‌خوانی ضروری است. جزا: نکات تست‌های اشتباه را کنار ماده یادداشت کنید.",related:""},
+    {day:3,subjects:[{name:"آدم",mission:"مبحث صلاحیت – مواد ۱ تا ۳۰ – تست‌زنی",time:"~۳ ساعت"},{name:"تجارت",mission:"مطالعه مبحث دلالی – مواد ۳۳۵ تا ۳۵۵ – تست‌زنی",time:"~۲ ساعت"},{name:"اصول",mission:"الفاظ (وضع + ارکان و اقسام وضع)",time:"~۱ ساعت"},{name:"ثبت",mission:"تشکیلات اداری ثبت",time:"~۳۰ دقیقه"}],tips:"ثبت: اگر منبع جزوه زبردست است، روزانه ۵-۶ صفحه. تجارت: جداول دلالی در کانال ارسال شده. آدم: مبحث صلاحیت مهم است اما خیلی ریز وارد جزئیات نشید.",related:"آرای وحدت رویه ۸۵۱ + ۸۱۶ + ۸۰۱ + ۸۴۱ + ۸۲۹"},
+    {day:4,subjects:[{name:"جزا",mission:"مطالعه مبحث عوامل رافع و مانع مسئولیت کیفری مواد ۱۴۰ تا ۱۵۹ – تست‌زنی",time:"~۳ ساعت"},{name:"آدک",mission:"مرور مواد ۲۹۴ تا ۳۱۷ – تست‌زنی",time:"~۲ ساعت"},{name:"اساسی",mission:"مرور حاکمیت و قوای سه‌گانه – ۵۶ تا ۶۱ - مقام رهبری ۱۰۷ تا ۱۱۱ و تست‌زنی",time:"~۳۰ دقیقه"}],tips:"جزا: از مهم‌ترین و سوال‌خیزترین مباحث. متن مواد بسیار مهم. آدک: نص محور است، ابتدا متمرکز روی متن مواد. مواد ۳۰۷ و ۳۰۸ و ۳۰۲ را کامل حفظ کنید.",related:"مواد مرتبط مواد ۱۵۰، ۱۵۲، ۱۵۴، ۱۵۵، ۱۵۶، ۱۵۹"},
+    {day:5,subjects:[{name:"مدنی",mission:"مطالعه مباحث حق انتفاع مواد ۴۰ تا ۵۴ و حق ارتفاق مواد ۹۳ تا ۱۰۸ – تست‌زنی",time:"~۳ ساعت"},{name:"متون فقه (تحریر الروضه)",mission:"باب نکاح (پارت دوم) تطبیق فارسی و عربی",time:"~۱ ساعت"},{name:"متون فقه (تحریر الوسیله)",mission:"باب وکالت (پارت دوم) فقط مطالعه ترجمه فارسی",time:"~۱ ساعت"}],tips:"مابقی تایم اگر اضافه آمد مباحث قبلی را مرور کنید.",related:""},
+    {day:6,subjects:[{name:"آدم",mission:"وکالت در دعاوی (مواد ۳۱ تا ۴۷)",time:"~۲:۳۰ ساعت"},{name:"تجارت",mission:"مطالعه مبحث حق‌العمل‌کاری – مواد ۳۵۶ تا ۳۷۶ – تست‌زنی",time:"~۲:۳۰ ساعت"},{name:"اصول",mission:"الفاظ (اقسام حقیقت + حقیقت و مجاز + تعارض چند حقیقت + علائم حقیقت و مجاز)",time:"~۱ ساعت"},{name:"ثبت",mission:"ثبت عمومی + اعلان ثبت و تحدید حدود",time:"~۱ ساعت"}],tips:"",related:""},
+    {day:7,isRest:true,subjects:[{name:"مرور و جبران",mission:"مرور و جبران عقب‌افتادگی‌های برنامه + استراحت",time:"آزاد"}],tips:"مسیر آزمون وکالت مانند دو ماراتن است. عمده انرژی خود را برای روزهای آخر نگه دارید. هر ۶-۷ روز یک روز استراحت کامل داشته باشید.",related:""},
+    {day:8,subjects:[{name:"جزا",mission:"قلمرو اجرای قوانین جزایی در زمان – قانونی‌بودن مجازات - مجازات‌های اصلی – مواد ۱۰ تا ۱۹",time:"~۳ ساعت"},{name:"آدک",mission:"تعریف آیین دادرسی کیفری - دعوای عمومی و خصوصی مواد ۱ تا ۲۱ و تست",time:"~۳ ساعت"},{name:"اساسی",mission:"قوه مقننه و شورای نگهبان – ۶۲ تا ۹۹",time:"~۳۰ دقیقه"}],tips:"جزا: حفظ ماده ۱۹ جز مبالغ الزامی است. اساسی: یاد بگیرید هر اصل مربوط به کدام فصل است.",related:"مواد مرتبط مواد ۱۰، ۱۳، ۱۸، ۱۹، ۲۲"},
+    {day:9,subjects:[{name:"مدنی",mission:"ولایت قهری مواد ۱۱۸۰ تا ۱۱۹۴ + قیمومت مواد ۱۲۰۷ تا ۱۲۵۶ – تست‌زنی",time:"~۲ ساعت"},{name:"متون فقه (تحریر الروضه)",mission:"باب نکاح (پارت سوم) تطبیق فارسی و عربی",time:"~۱ ساعت"},{name:"متون فقه (تحریر الوسیله)",mission:"باب وکالت (پارت سوم) تطبیق فارسی و عربی",time:"~۱ ساعت"},{name:"جزا",mission:"مرور مواد ۱۰ تا ۱۹ – تست‌زنی – حفظ مصادیق ماده ۱۹",time:"~۹۰ دقیقه"}],tips:"مدنی: متن مواد بسیار مهم.",related:""},
+    {day:10,subjects:[{name:"آدم",mission:"لایحه استقلال کانون وکلا – کیفیت اخذ پروانه – ماده‌خوانی ۱ تا ۴۷",time:"~۲ ساعت"},{name:"تجارت",mission:"اعمال تجاری ذاتی و تبعی – دفاتر تاجر – مواد ۱ تا ۱۹ و تست‌زنی",time:"~۲ ساعت"},{name:"اصول",mission:"الفاظ (شرایط صحت استعمال مجازی + قرینه لفظی و غیرلفظی + اقسام لفظ + اقسام دلالت لفظی)",time:"~۱ ساعت"},{name:"ثبت",mission:"اعتراضات ثبتی",time:"~۱ ساعت"}],tips:"آدم: قوانین خاص آدم را از کتاب قانون خاص سریع‌خوان مطالعه کنید.",related:""},
+    {day:11,subjects:[{name:"جزا",mission:"مجازات‌های تکمیلی و تبعی مواد ۲۳ تا ۲۶ – تست‌زنی",time:"~۲ ساعت"},{name:"آدک",mission:"تحقیقات مقدماتی – دادسرا و حدود صلاحیت – ضابطان دادگستری و تکالیف آنان مواد ۲۲ تا ۶۳",time:"~۳ ساعت"},{name:"اساسی",mission:"مرور قوه مقننه و شورای نگهبان – ۶۲ تا ۹۹ و تست‌زنی",time:"~۱ ساعت"}],tips:"",related:"مواد مرتبط ماده ۲۵ (ماده ۹۵)"},
+    {day:12,subjects:[{name:"مدنی",mission:"ماده‌خوانی ۹۵۶ تا ۱۰۳۰ و ۱ تا ۱۸۲",time:"~۲ ساعت"},{name:"متون فقه (تحریر الروضه)",mission:"باب نکاح (پارت چهارم) تست‌زنی",time:"~۱ ساعت"},{name:"متون فقه (تحریر الوسیله)",mission:"باب وکالت (پارت چهارم) تطبیق فارسی و عربی",time:"~۱ ساعت"},{name:"آدک",mission:"ماده‌خوانی ۲۲ تا ۶۳ – تست‌زنی",time:"~۱ ساعت"}],tips:"آدک: فقط مطالعه متن مواد با تمرکز و تست‌زنی. مدنی: مواد ۹۲ به بعد اهمیت کمتری دارند.",related:""},
+    {day:13,subjects:[{name:"آدم",mission:"دادخواست و شرایط آن (مواد ۴۸ تا ۶۰) - بهای خواسته و جریان دادخواست تا جلسه رسیدگی مواد ۶۱ تا ۶۶",time:"~۲:۳۰ ساعت"},{name:"تجارت",mission:"متصدی حمل و نقل – قائم‌مقام تجارتی – ضمانت مواد ۳۷۷ تا ۴۱۱ و تست",time:"~۲:۳۰ ساعت"},{name:"اصول",mission:"الفاظ (نسبت‌های چهارگانه + اصول لفظی + مشتق)",time:"~۱ ساعت"},{name:"ثبت",mission:"قانون تعیین تکلیف وضعیت ثبتی مصوب ۱۳۹۰",time:"~۱ ساعت"}],tips:"آدم: موارد بهای خواسته را از جدول سریع‌خوان بخوانید. تجارت: خلاصه تجارت و تست‌ها در کانال.",related:"رای وحدت رویه ۸۳۶ آدم"},
+    {day:14,isRest:true,subjects:[{name:"مرور و جبران",mission:"مرور و جبران عقب‌افتادگی‌های برنامه + استراحت",time:"آزاد"}],tips:"مباحثی که نتوانستید بخوانید یا کامل مسلط نشدید را در این روز قرار دهید. از روز ۸ تا ۱۳ مباحث خوانده‌شده را مرور کنید.",related:""},
+    {day:15,subjects:[{name:"جزا",mission:"نحوه تعیین و اعمال مجازات – تخفیف مجازات مواد ۲۷ تا ۳۹",time:"~۳ ساعت"},{name:"آدک",mission:"مرور مواد ۲۹۴ تا ۳۱۷ – مبحث صلاحیت – تست‌زنی",time:"~۳ ساعت"},{name:"اساسی",mission:"مرور قوه مقننه و شورای نگهبان – ۶۲ تا ۹۹",time:"~۳۰ دقیقه"}],tips:"جزا: حفظ جدول تخفیف مجازات الزامی است. آدک: مبحث صلاحیت را در تست بهتر یاد می‌گیرید.",related:"آرای وحدت رویه ۸۴۶ + ۸۴۴ + ۷۹۵"},
+    {day:16,subjects:[{name:"مدنی",mission:"قانون خاص حمایت از مولفان و مصنفان و هنرمندان",time:"~۱ ساعت"},{name:"متون فقه (تحریر الروضه)",mission:"باب طلاق (پارت اول) فقط مطالعه ترجمه فارسی",time:"~۱ ساعت"},{name:"متون فقه (تحریر الوسیله)",mission:"باب وکالت (پارت پنجم) تطبیق فارسی و عربی",time:"~۱ ساعت"},{name:"جزا",mission:"مرور ۲۷ تا ۳۹ و جدول جایگزین حبس",time:"~۱ ساعت"}],tips:"مدنی: قانون خاص مولفان منبع آزمون کانون وکلاست. متقاضیان مرکز به‌جای این قانون خاص، ماده‌خوانی ۱ تا ۱۸۲ انجام دهند.",related:""},
+    {day:17,subjects:[{name:"آدم",mission:"ابلاغ مواد ۶۷ تا ۸۳ – ایرادات و موانع دادرسی مواد ۸۴ تا ۹۲",time:"~۴ ساعت"},{name:"تجارت",mission:"ماده‌خوانی ۳۳۵ تا ۴۱۱ و تست‌زنی تجارت یک",time:"~۲ ساعت"},{name:"اصول",mission:"الفاظ (موضوع عرفی و شرعی و مرور)",time:"~۱ ساعت"},{name:"ثبت",mission:"قانون تعیین تکلیف وضعیت ثبتی مصوب ۱۳۹۰ (ادامه)",time:"~۱ ساعت"}],tips:"تجارت: تسلط روی متن مواد در آزمون وکالت بسیار حائز اهمیت است. آدم: مبحث ایرادات از سخت‌ترین مباحث است، از سریع‌خوان استفاده کنید.",related:""},
+    {day:18,subjects:[{name:"جزا",mission:"تعویق صدور حکم – تعلیق اجرای مجازات - نظام نیمه آزادی، آزادی مشروط، نظارت الکترونیکی مواد ۴۰ تا ۶۳",time:"~۳ ساعت"},{name:"آدک",mission:"ماده‌خوانی ۱ تا ۶۳",time:"~۱:۳۰ ساعت"},{name:"مدنی",mission:"شرایط صحت عقد مواد ۱۹۰ تا ۲۱۸",time:"~۲ ساعت"}],tips:"آدک: مطالعه متن مواد و نکات حاشیه‌نویسی. تست‌های هایلایت‌شده را نیز بزنید. جزا: این قسمت نهادها بسیار فرار هست و باید چندین بار بخوانید.",related:""},
+    {day:19,subjects:[{name:"مدنی",mission:"اصول کلی حاکم بر معاملات مواد ۲۱۹ تا ۲۲۵",time:"~۱:۳۰ ساعت"},{name:"متون فقه (تحریر الروضه)",mission:"باب طلاق (پارت دوم) تطبیق فارسی و عربی",time:"~۱ ساعت"},{name:"متون فقه (تحریر الوسیله)",mission:"باب وکالت (پارت هفتم) تست‌زنی",time:"~۱ ساعت"},{name:"جزا",mission:"مرور مواد ۴۰ تا ۶۳ و تست",time:"~۲ ساعت"}],tips:"",related:""},
+    {day:20,subjects:[{name:"آدم",mission:"قانون شورای حل اختلاف",time:"~۴ ساعت"},{name:"تجارت",mission:"اوراق بهادار (سهام و سهم‌الشرکه) مواد ۲۴ تا ۵۰",time:"~۲ ساعت"},{name:"ثبت",mission:"آیین‌نامه اجرایی قانون تعیین تکلیف مصوب ۱۳۹۱",time:"~۱ ساعت"}],tips:"تجارت: مواد ۵۱ تا ۷۱ حذف شده و بجای آن آیین‌نامه اوراق مشارکت مصوب ۱۳۹۸ جایگزین شده. آدم: حفظ صلاحیت‌های دادگاه صلح واجب است.",related:""},
+    {day:21,isExam:true,subjects:[{name:"آزمون آزمایشی",mission:"آزمون آزمایشی مرحله اول – مطالعه مباحث روز ۱۵ تا ۲۰",time:"تمام روز"}],tips:"با شرکت در این آزمون، روند پیشرفت خود را براساس رتبه و تراز کشوری بررسی کنید.",related:""}
+  ]
+};
+
+// ===== STATE =====
+let state = {tasks:{}, doneDays:{}, notes:{}};
+
+function loadState(){
+  try{const s=localStorage.getItem('vk90_state');if(s)state=JSON.parse(s);}catch(e){}
+}
+function saveState(){
+  try{localStorage.setItem('vk90_state',JSON.stringify(state));}catch(e){}
+}
+loadState();
+
+// ===== TABS =====
+let currentTab = 'dashboard';
+function switchTab(tab){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('pg-'+tab).classList.add('active');
+  document.getElementById('tb-'+tab).classList.add('active');
+  currentTab = tab;
+  if(tab==='schedule') renderSchedule();
+  if(tab==='sources') renderSources();
+  if(tab==='tips') renderTips();
+  updateProgress();
+}
+
+// ===== PROGRESS =====
+function updateProgress(){
+  const total = studyData.days.length;
+  const done = Object.values(state.doneDays).filter(Boolean).length;
+  const pct = Math.round(done/total*100);
+  document.getElementById('hdrCount').textContent = done+'/'+total;
+  document.getElementById('hdrBar').style.width = pct+'%';
+  document.getElementById('hdrPct').textContent = pct+'%';
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statDone').textContent = done;
+  document.getElementById('statPct').textContent = pct+'%';
+  renderNextDay();
+}
+
+// ===== DASHBOARD =====
+function renderNextDay(){
+  const next = studyData.days.find(d=>!state.doneDays[d.day]) || studyData.days[studyData.days.length-1];
+  const el = document.getElementById('nextDayCard');
+  if(!next){el.innerHTML='<div class="card" style="color:#4ade80;text-align:center;font-weight:600">🎉 تمام روزها تکمیل شد!</div>';return;}
+  el.innerHTML=`<div class="day-card${next.isRest?' rest':''}${next.isExam?' exam':''}" onclick="openDay(${next.day})">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="font-size:16px;font-weight:700;color:#e4e4e7">روز ${next.day}</span>
+      ${next.isRest?'<span class="badge">استراحت</span>':''}
+      ${next.isExam?'<span class="badge badge-gold">آزمون</span>':''}
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px">
+      ${next.subjects.map(s=>`<span class="subject-pill">${s.name}</span>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ===== SCHEDULE =====
+function renderSchedule(){
+  const el = document.getElementById('scheduleList');
+  el.innerHTML = '<div class="section-label">برنامه مطالعاتی روزانه</div>' +
+    studyData.days.map(d=>{
+      const done = state.doneDays[d.day];
+      return `<div class="day-card${done?' done':''}${d.isRest?' rest':''}${d.isExam?' exam':''}" onclick="openDay(${d.day})">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="day-num-box${done?' done':''}${d.isExam?' exam':''}">${done?'✓':d.day}</div>
+            <div>
+              <div style="font-size:14px;font-weight:600;color:${done?'#71717a':'#e4e4e7'}">روز ${d.day}</div>
+              ${d.isRest?'<div style="font-size:11px;color:#71717a">استراحت و مرور</div>':''}
+              ${d.isExam?'<div style="font-size:11px;color:#f59e0b">آزمون آزمایشی</div>':''}
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;max-width:55%;justify-content:flex-end">
+            ${d.subjects.slice(0,3).map(s=>`<span class="subject-pill">${s.name.length>10?s.name.substring(0,10)+'…':s.name}</span>`).join('')}
+            ${d.subjects.length>3?`<span style="font-size:10px;color:#71717a">+${d.subjects.length-3}</span>`:''}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+}
+
+// ===== DAY DETAIL =====
+function openDay(dayNum){
+  const d = studyData.days.find(x=>x.day===dayNum);
+  if(!d) return;
+  const done = state.doneDays[d.day];
+  const notes = state.notes[d.day]||[];
+  const checkTypes = ['مطالعه قانون','مطالعه شرح','تست‌زنی'];
+
+  document.getElementById('dayDetailContent').innerHTML = `
+    <div class="card-gold" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:11px;color:#a8a29e;margin-bottom:4px">برنامه مطالعاتی</div>
+          <div style="font-size:24px;font-weight:900;color:${d.isExam?'#fbbf24':'#e4e4e7'}">روز ${d.day}</div>
+        </div>
+        <button class="btn ${done?'btn-green':'btn-dark'}" onclick="toggleDay(${d.day})">
+          ${done?'✓ انجام شد':'علامت‌گذاری'}
+        </button>
+      </div>
+    </div>
+
+    <div class="section-label">دروس امروز</div>
+    ${d.subjects.map((s,si)=>`
+      <div class="card" style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="width:8px;height:8px;border-radius:50%;background:#fbbf24"></div>
+            <span style="font-size:14px;font-weight:700;color:#e4e4e7">${s.name}</span>
+          </div>
+          ${s.time?`<span class="badge">${s.time}</span>`:''}
+        </div>
+        <div style="font-size:13px;color:#a1a1aa;line-height:1.65;margin-bottom:${!d.isRest&&!d.isExam?'10px':'0'}">${s.mission}</div>
+        ${!d.isRest&&!d.isExam?`<div class="check-row">
+          ${checkTypes.map(t=>{
+            const key=d.day+'-'+si+'-'+t;
+            const chk=state.tasks[key];
+            return `<div class="check-item${chk?' checked':''}" onclick="toggleTask('${key}',${d.day})">${chk?'✓':'○'} ${t}</div>`;
+          }).join('')}
+        </div>`:''}
+      </div>
+    `).join('')}
+
+    ${d.tips?`<div class="card" style="margin-bottom:10px">
+      <div style="font-size:11px;color:#fbbf24;font-weight:600;margin-bottom:8px">💡 نکات مطالعاتی روز</div>
+      <div style="font-size:13px;color:#a1a1aa;line-height:1.7">${d.tips}</div>
+    </div>`:''}
+
+    ${d.related?`<div class="card" style="margin-bottom:10px">
+      <div style="font-size:11px;color:#60a5fa;font-weight:600;margin-bottom:8px">📌 مواد مرتبط</div>
+      <div style="font-size:13px;color:#a1a1aa;line-height:1.7">${d.related}</div>
+    </div>`:''}
+
+    <div class="card">
+      <div style="font-size:11px;color:#a1a1aa;font-weight:600;margin-bottom:10px">📝 یادداشت‌های من</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input type="text" class="note-input" id="noteIn_${d.day}" placeholder="یادداشت بنویسید..." onkeydown="if(event.key==='Enter')addNote(${d.day})">
+        <button class="btn btn-gold" onclick="addNote(${d.day})">ثبت</button>
+      </div>
+      <div id="notesList_${d.day}">
+        ${notes.length===0?'<div style="font-size:12px;color:#3f3f46;text-align:center;padding:10px 0">هنوز یادداشتی ندارید</div>':''}
+        ${notes.map((n,i)=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #27272a">
+            <span style="font-size:13px;color:#a1a1aa">${n}</span>
+            <button onclick="deleteNote(${d.day},${i})" style="background:none;border:none;color:#52525b;cursor:pointer;font-size:18px;padding-right:8px">×</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pg-daydetail').classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tb-schedule').classList.add('active');
+}
+
+function showSchedule(){
+  renderSchedule();
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pg-schedule').classList.add('active');
+}
+
+function toggleDay(dayNum){
+  state.doneDays[dayNum] = !state.doneDays[dayNum];
+  saveState();
+  openDay(dayNum);
+  updateProgress();
+}
+
+function toggleTask(key, dayNum){
+  state.tasks[key] = !state.tasks[key];
+  saveState();
+  openDay(dayNum);
+}
+
+function addNote(dayNum){
+  const inp = document.getElementById('noteIn_'+dayNum);
+  const val = inp.value.trim();
+  if(!val) return;
+  if(!state.notes[dayNum]) state.notes[dayNum]=[];
+  state.notes[dayNum].push(val);
+  inp.value='';
+  saveState();
+  openDay(dayNum);
+}
+
+function deleteNote(dayNum, idx){
+  state.notes[dayNum].splice(idx,1);
+  saveState();
+  openDay(dayNum);
+}
+
+// ===== SOURCES =====
+function renderSources(){
+  const el = document.getElementById('sourcesList');
+  el.innerHTML = Object.entries(studyData.sources).map(([subj,books])=>`
+    <div class="card" style="padding:0;margin-bottom:8px;overflow:hidden">
+      <div class="source-header" onclick="toggleSource(this)">
+        <span style="font-size:14px;font-weight:600;color:#e4e4e7">${subj}</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="badge">${books.filter(b=>b.r).length} پیشنهادی</span>
+          <span style="color:#71717a;font-size:12px">▼</span>
+        </div>
+      </div>
+      <div class="source-body">
+        ${books.map(b=>`
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="source-dot" style="background:${b.r?'#fbbf24':'#3f3f46'}"></div>
+            <span style="font-size:13px;color:${b.r?'#e4e4e7':'#71717a'}">${b.n}</span>
+            ${b.r?'<span class="badge badge-gold" style="margin-right:auto">پیشنهادی</span>':''}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleSource(header){
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('span:last-child');
+  body.classList.toggle('open');
+  arrow.textContent = body.classList.contains('open')?'▲':'▼';
+}
+
+// ===== TIPS =====
+function renderTips(){
+  document.getElementById('tipsList').innerHTML = studyData.tips.map(t=>`
+    <div class="tip-box">
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <span class="tip-icon">${t.icon}</span>
+        <div>
+          <div style="font-size:14px;font-weight:700;color:#e4e4e7;margin-bottom:6px">${t.title}</div>
+          <div style="font-size:13px;color:#a1a1aa;line-height:1.7">${t.text}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== EXPORT JSON =====
+function exportJSON(){
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    appVersion: "1.0",
+    state: state
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'vakалat90_progress_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+}
+
+// ===== IMPORT JSON =====
+function importJSON(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const data = JSON.parse(e.target.result);
+      if(data.state){
+        state = data.state;
+        saveState();
+        updateProgress();
+        alert('✅ داده‌ها با موفقیت بارگذاری شدند!');
+      } else {
+        alert('❌ فایل معتبر نیست.');
+      }
+    } catch(err){
+      alert('❌ خطا در خواندن فایل.');
+    }
+    event.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+// ===== EXPORT TXT =====
+function exportTXT(){
+  const done = Object.values(state.doneDays).filter(Boolean).length;
+  const total = studyData.days.length;
+  const pct = Math.round(done/total*100);
+  const date = new Date().toLocaleDateString('fa-IR');
+
+  let txt = '';
+  txt += '================================================\n';
+  txt += '       برنامه ۹۰ روزه وکالت ۱۴۰۵\n';
+  txt += '       تدوین: حسن رحیمی\n';
+  txt += '================================================\n\n';
+  txt += `تاریخ خروجی: ${date}\n`;
+  txt += `پیشرفت کلی: ${done} از ${total} روز (${pct}٪)\n\n`;
+
+  txt += '------------------------------------------------\n';
+  txt += 'وضعیت روزها:\n';
+  txt += '------------------------------------------------\n';
+  studyData.days.forEach(d=>{
+    const isDone = state.doneDays[d.day] ? '✓ انجام شد' : '○ انجام نشده';
+    txt += `روز ${d.day}: ${isDone}`;
+    if(d.isRest) txt += ' [استراحت]';
+    if(d.isExam) txt += ' [آزمون آزمایشی]';
+    txt += '\n';
+    d.subjects.forEach(s=>{
+      txt += `   - ${s.name}: ${s.mission}\n`;
+      ['مطالعه قانون','مطالعه شرح','تست‌زنی'].forEach((t,si)=>{
+        const key = d.day+'-'+d.subjects.indexOf(s)+'-'+t;
+        txt += `     [${state.tasks[key]?'✓':' '}] ${t}\n`;
+      });
+    });
+    if(state.notes[d.day]&&state.notes[d.day].length>0){
+      txt += '   یادداشت‌ها:\n';
+      state.notes[d.day].forEach(n=>txt+=`   📝 ${n}\n`);
+    }
+    txt += '\n';
+  });
+
+  txt += '------------------------------------------------\n';
+  txt += 'نکات مطالعاتی:\n';
+  txt += '------------------------------------------------\n';
+  studyData.tips.forEach(t=>{
+    txt += `${t.icon} ${t.title}\n`;
+    txt += `   ${t.text}\n\n`;
+  });
+
+  txt += '------------------------------------------------\n';
+  txt += 'منابع پیشنهادی:\n';
+  txt += '------------------------------------------------\n';
+  Object.entries(studyData.sources).forEach(([subj,books])=>{
+    txt += `\n${subj}:\n`;
+    books.forEach(b=>txt+=`  ${b.r?'★':'○'} ${b.n}\n`);
+  });
+
+  txt += '\n================================================\n';
+  txt += 'پشتیبانی: 09058339974\n';
+  txt += '================================================\n';
+
+  const blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'vakалat90_' + new Date().toISOString().slice(0,10) + '.txt';
+  a.click();
+}
+
+// ===== INIT =====
+updateProgress();
+renderTips();
+</script>
+</body>
+</html>
